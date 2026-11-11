@@ -52,6 +52,41 @@
       top: 0;
     }
 
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background: #3d6a5f; }
+    th .arrow { display: inline-block; width: 1em; opacity: 0.9; }
+
+    tr.filter-row th {
+      background: #e9f0ed;
+      padding: 6px 8px;
+      top: 0;
+      position: static;
+    }
+    tr.filter-row input {
+      width: 100%;
+      min-width: 70px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      padding: 5px 8px;
+      border: 1px solid #d5ddd9;
+      border-radius: 6px;
+      background: #fff;
+      text-transform: none;
+      font-weight: 400;
+    }
+    .clear-filters {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      text-transform: none;
+      border: 1px solid #4a7c6f;
+      border-radius: 8px;
+      background: #fff;
+      color: #4a7c6f;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
     th, td {
       padding: 10px 14px;
       text-align: left;
@@ -238,17 +273,31 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>Date &amp; Time</th>
-          <th>Variant</th>
-          <th>Viewed</th>
-          <th>IP Address</th>
-          <th>City</th>
-          <th>Region</th>
-          <th>Country</th>
-          <th>Location</th>
-          <th>Browser</th>
-          <th>Visitor</th>
-          <th>Org</th>
+          <th class="sortable" data-col="date">Date &amp; Time <span class="arrow"></span></th>
+          <th class="sortable" data-col="variant">Variant <span class="arrow"></span></th>
+          <th class="sortable" data-col="viewed">Viewed <span class="arrow"></span></th>
+          <th class="sortable" data-col="ip">IP Address <span class="arrow"></span></th>
+          <th class="sortable" data-col="city">City <span class="arrow"></span></th>
+          <th class="sortable" data-col="region">Region <span class="arrow"></span></th>
+          <th class="sortable" data-col="country">Country <span class="arrow"></span></th>
+          <th class="sortable" data-col="location">Location <span class="arrow"></span></th>
+          <th class="sortable" data-col="browser">Browser <span class="arrow"></span></th>
+          <th class="sortable" data-col="visitor">Visitor <span class="arrow"></span></th>
+          <th class="sortable" data-col="org">Org <span class="arrow"></span></th>
+        </tr>
+        <tr class="filter-row">
+          <th><button type="button" class="clear-filters" id="clearFilters" title="Clear all filters and sorting">Clear</button></th>
+          <th><input type="text" data-filter="date" placeholder="Filter" aria-label="Filter date"></th>
+          <th><input type="text" data-filter="variant" placeholder="Filter" aria-label="Filter variant"></th>
+          <th><input type="text" data-filter="viewed" placeholder="Filter" aria-label="Filter viewed"></th>
+          <th><input type="text" data-filter="ip" placeholder="Filter" aria-label="Filter ip"></th>
+          <th><input type="text" data-filter="city" placeholder="Filter" aria-label="Filter city"></th>
+          <th><input type="text" data-filter="region" placeholder="Filter" aria-label="Filter region"></th>
+          <th><input type="text" data-filter="country" placeholder="Filter" aria-label="Filter country"></th>
+          <th><input type="text" data-filter="location" placeholder="Filter" aria-label="Filter location"></th>
+          <th><input type="text" data-filter="browser" placeholder="Filter" aria-label="Filter browser"></th>
+          <th><input type="text" data-filter="visitor" placeholder="Filter" aria-label="Filter visitor"></th>
+          <th><input type="text" data-filter="org" placeholder="Filter" aria-label="Filter org"></th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -257,20 +306,6 @@
 
   <div class="pagination" id="pagination" aria-label="Pagination">
     <div class="page-size-group">
-      <label>
-        Filter
-        <select id="pageFilter">
-          <option value="all">All Visits</option>
-          <option value="main">Biodata Only</option>
-          <option value="proofs">Details / Proofs Only</option>
-        </select>
-      </label>
-      <label>
-        Variant
-        <select id="variantFilter">
-          <option value="all">All Variants</option>
-        </select>
-      </label>
       <label>
         Rows per page
         <select id="pageSize">
@@ -354,26 +389,6 @@
       return `<span class="badge badge-variant">${v}</span>`;
     }
 
-    function populateVariantFilter() {
-      const select = document.getElementById('variantFilter');
-      if (!select) return;
-      const currentVal = select.value || 'all';
-      const variants = new Set();
-      allDocs.forEach(doc => variants.add(getVariant(doc)));
-
-      const sorted = Array.from(variants).sort();
-      select.innerHTML = '<option value="all">All Variants</option>';
-      sorted.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v;
-        opt.textContent = `Variant ${v}`;
-        select.appendChild(opt);
-      });
-      if (Array.from(select.options).some(o => o.value === currentVal)) {
-        select.value = currentVal;
-      }
-    }
-
     function getProofLabel(doc) {
       const p = getField(doc, 'page');
       const act = getField(doc, 'action');
@@ -408,17 +423,83 @@
       return '<span class="badge badge-main">Biodata</span>';
     }
 
-    function getFilteredDocs() {
-      const filterVal = document.getElementById('pageFilter')?.value || 'all';
-      const variantVal = document.getElementById('variantFilter')?.value || 'all';
+    const COLUMNS = {
+      date: { text: d => formatDate(getField(d, 'timestamp')), sort: d => new Date(getField(d, 'timestamp')).getTime() || 0 },
+      variant: { text: d => getVariant(d) },
+      viewed: { text: d => getProofLabel(d) || 'Biodata' },
+      ip: { text: d => getField(d, 'ip') },
+      city: { text: d => getField(d, 'city') },
+      region: { text: d => getField(d, 'region') },
+      country: { text: d => getField(d, 'country') },
+      location: { text: d => (d.fields?.latitude?.doubleValue && d.fields?.longitude?.doubleValue) ? 'Yes' : '–' },
+      browser: { text: d => parseBrowser(getField(d, 'browser')) },
+      visitor: { text: d => { const v = classifyVisitor(d); return v === 'bot' ? 'Bot' : v === 'unclear' ? 'Unclear' : 'Human'; } },
+      org: { text: d => getField(d, 'org') }
+    };
 
-      return allDocs.filter(doc => {
-        if (filterVal === 'main' && isProofDoc(doc)) return false;
-        if (filterVal === 'proofs' && !isProofDoc(doc)) return false;
-        if (variantVal !== 'all' && getVariant(doc) !== variantVal) return false;
+    let sortCol = null;
+    let sortDir = 'asc';
+    const columnFilters = {};
+
+    function getFilteredDocs() {
+      const active = Object.keys(columnFilters).filter(k => columnFilters[k]);
+
+      let docs = allDocs.filter(doc => {
+        for (const k of active) {
+          if (!COLUMNS[k].text(doc).toLowerCase().includes(columnFilters[k])) return false;
+        }
         return true;
       });
+
+      if (sortCol) {
+        const col = COLUMNS[sortCol];
+        const keyed = docs.map(doc => ({ doc, key: col.sort ? col.sort(doc) : col.text(doc).toLowerCase() }));
+        const mul = sortDir === 'asc' ? 1 : -1;
+        keyed.sort((a, b) => {
+          if (typeof a.key === 'number') return (a.key - b.key) * mul;
+          return a.key.localeCompare(b.key, undefined, { numeric: true }) * mul;
+        });
+        docs = keyed.map(x => x.doc);
+      }
+      return docs;
     }
+
+    function updateSortIndicators() {
+      document.querySelectorAll('th.sortable').forEach(th => {
+        const arrow = th.querySelector('.arrow');
+        arrow.textContent = th.dataset.col === sortCol ? (sortDir === 'asc' ? '▲' : '▼') : '';
+      });
+    }
+
+    document.querySelectorAll('th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.col;
+        if (sortCol !== col) { sortCol = col; sortDir = 'asc'; }
+        else if (sortDir === 'asc') sortDir = 'desc';
+        else { sortCol = null; sortDir = 'asc'; }
+        updateSortIndicators();
+        currentPage = 1;
+        renderTablePage();
+      });
+    });
+
+    document.querySelectorAll('input[data-filter]').forEach(input => {
+      input.addEventListener('input', () => {
+        columnFilters[input.dataset.filter] = input.value.trim().toLowerCase();
+        currentPage = 1;
+        renderTablePage();
+      });
+    });
+
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      document.querySelectorAll('input[data-filter]').forEach(i => { i.value = ''; });
+      Object.keys(columnFilters).forEach(k => delete columnFilters[k]);
+      sortCol = null;
+      sortDir = 'asc';
+      updateSortIndicators();
+      currentPage = 1;
+      renderTablePage();
+    });
 
     function updateCounts() {
       const total = allDocs.length;
@@ -645,16 +726,6 @@
       renderTablePage();
     }
 
-    document.getElementById('pageFilter').addEventListener('change', () => {
-      currentPage = 1;
-      renderTablePage();
-    });
-
-    document.getElementById('variantFilter').addEventListener('change', () => {
-      currentPage = 1;
-      renderTablePage();
-    });
-
     document.getElementById('pageSize').addEventListener('change', (e) => {
       pageSize = Number(e.target.value);
       currentPage = 1;
@@ -731,7 +802,6 @@
         rapidDuplicateIps = computeRapidDuplicateIps(allDocs);
         repeatedCloudUas = computeRepeatedCloudUas(allDocs);
 
-        populateVariantFilter();
         updateCounts();
         document.getElementById('loading').style.display = 'none';
 
