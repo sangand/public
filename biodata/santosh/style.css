@@ -15,7 +15,7 @@ body.modal-open {
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif;
   background: #f5f0eb;
   color: #3a3a3a;
   line-height: 1.6;
@@ -764,4 +764,75 @@ body {
     padding: 10px;
     overflow: auto;
   }
+}
+
+/* Language switcher */
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  margin-bottom: 16px;
+}
+
+.lang-btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border: 1px solid #c9bfb4;
+  background: #fff;
+  color: #3a3a3a;
+  cursor: pointer;
+}
+
+.lang-btn:first-child { border-radius: 16px 0 0 16px; }
+.lang-btn:last-child { border-radius: 0 16px 16px 0; margin-left: -1px; }
+
+.lang-btn.active {
+  background: #3a3a3a;
+  border-color: #3a3a3a;
+  color: #fff;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid #8a6d4b;
+  outline-offset: 2px;
+}
+
+/* Net worth dialog language switcher */
+.nw-lang-switch {
+  display: flex;
+  margin-left: auto;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.nw-lang-btn {
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border: 1px solid #777;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.nw-lang-btn:first-child { border-radius: 14px 0 0 14px; }
+.nw-lang-btn:last-child { border-radius: 0 14px 14px 0; margin-left: -1px; }
+
+.nw-lang-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #2c2c2c;
+}
+
+.nw-lang-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .nw-modal-header-title { font-size: 0.95rem; }
+  .nw-lang-switch { margin-right: 6px; }
+  .nw-lang-btn { padding: 4px 8px; }
 }

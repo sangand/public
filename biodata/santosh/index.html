@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biodata - Santosh</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&display=swap">
+    <link rel="stylesheet" href="style.css?v=6">
   </head>
   <body>
     <div class="container" id="app"></div>
+    <script src="i18n.js?v=2"></script>
     <script>
       (function() {
         const params = new URLSearchParams(window.location.search);
@@ -29,13 +33,13 @@
         loadScript(
           variantScriptSrc,
           function() {
-            loadScript('app.js?v=6');
+            loadScript('app.js?v=10');
           },
           function() {
             console.warn(`Failed to load ${variantScriptSrc}. Falling back to data-a.js.`);
             window.CURRENT_VARIANT = 'A';
             loadScript('data-a.js?v=5', function() {
-              loadScript('app.js?v=6');
+              loadScript('app.js?v=10');
             });
           }
         );
