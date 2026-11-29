@@ -150,7 +150,7 @@ function renderPage(data) {
 
 renderPage(getLocalizedData());
 
-const TRACKING_ENABLED = false;
+const TRACKING_ENABLED = true;
 
 const FIRESTORE_PROJECT = 'finances-388507';
 const FIRESTORE_COLLECTION = 'biodata-visits';
