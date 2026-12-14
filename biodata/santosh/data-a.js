@@ -75,7 +75,7 @@ const DATA = {
           },
           {
             "q": "Why not invest in Gold?",
-            "a": "Gold is good for capital preservation, but it is a non-productive asset—it produces no business earnings or dividends. It also comes with theft risks, bank locker fees, making charges, and resale deductions. While buying gold jewellery for personal or family occasions is natural, as an investment vehicle I prefer liquid, hassle-free equities that actively compound wealth."
+            "a": "Gold is a good hedge and helps preserve capital in times of uncertainty, and Gold ETFs make it easy to hold without theft risk, locker fees or making charges. But gold is a non-productive asset—it produces no business earnings or dividends, so its returns depend only on price appreciation. Over the long term, I prefer equities that actively compound wealth through earnings growth. I may add a small allocation to Gold ETFs later for diversification, while gold jewellery for personal or family occasions is a separate matter."
           },
           {
             "q": "Why are you not investing in real estate?",
