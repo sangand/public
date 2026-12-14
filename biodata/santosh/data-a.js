@@ -39,7 +39,7 @@ const DATA = {
           },
           {
             "name": "PF",
-            "amount": "₹21,00,000"
+            "amount": "₹40,00,000"
           },
           {
             "name": "PPF",
@@ -58,7 +58,7 @@ const DATA = {
             "amount": "₹9,30,00,000"
           }
         ],
-        "totalAssets": "₹12,38,50,000",
+        "totalAssets": "₹12,57,50,000",
         "liabilities": "Nil",
         "notes": [
           "1. I'd inherit ancestral property (agricultural lands) of 1.5 acres whose current market value is around 30,00,000. But I'm not counting it in my networth as I'm not relying on it. But it can also be counted.",
