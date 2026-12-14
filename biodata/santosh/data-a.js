@@ -35,11 +35,11 @@ const DATA = {
           },
           {
             "name": "Cash + Equivalents",
-            "amount": "₹25,00,000"
+            "amount": "₹30,00,000"
           },
           {
             "name": "PF",
-            "amount": "₹20,50,000"
+            "amount": "₹21,00,000"
           },
           {
             "name": "PPF",
@@ -55,14 +55,14 @@ const DATA = {
           },
           {
             "name": "Equity - US",
-            "amount": "₹8,50,00,000"
+            "amount": "₹9,30,00,000"
           }
         ],
-        "totalAssets": "₹11,53,00,000",
+        "totalAssets": "₹12,38,50,000",
         "liabilities": "Nil",
         "notes": [
           "1. I'd inherit ancestral property (agricultural lands) of 1.5 acres whose current market value is around 30,00,000. But I'm not counting it in my networth as I'm not relying on it. But it can also be counted.",
-          "2. All the above numbers are approximates and computed as of September 2026."
+          "2. All the above numbers are approximates and computed as of December 2026."
         ],
         "faqs": [
           {

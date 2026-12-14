@@ -118,7 +118,7 @@ const I18N = {
     'Equity - US': 'ఈక్విటీ - అమెరికా',
     'Nil': 'లేవు',
     "1. I'd inherit ancestral property (agricultural lands) of 1.5 acres whose current market value is around 30,00,000. But I'm not counting it in my networth as I'm not relying on it. But it can also be counted.": '1. నాకు వారసత్వంగా 1.5 ఎకరాల పూర్వీకుల ఆస్తి (వ్యవసాయ భూములు) వస్తుంది, దాని ప్రస్తుత మార్కెట్ విలువ సుమారు 30,00,000. కానీ దానిపై ఆధారపడటం లేదు కాబట్టి నా నికర ఆస్తిలో లెక్కించడం లేదు. అయితే దాన్ని కూడా లెక్కలోకి తీసుకోవచ్చు.',
-    '2. All the above numbers are approximates and computed as of September 2026.': '2. పై సంఖ్యలన్నీ సుమారు విలువలు, సెప్టెంబర్ 2026 నాటికి లెక్కించినవి.',
+    '2. All the above numbers are approximates and computed as of December 2026.': '2. పై సంఖ్యలన్నీ సుమారు విలువలు, డిసెంబర్ 2026 నాటికి లెక్కించినవి.',
 
     "Why haven't you purchased a flat in Hyderabad yet?": 'మీరు ఇంకా హైదరాబాద్‌లో ఫ్లాట్ ఎందుకు కొనలేదు?',
     'From an investment perspective, financial assets offer higher compounding and liquidity. However, a home is about family comfort and peace of mind. I am open to buying a home after marriage so the girl and I can choose the locality and flat together according to her preferences.': 'పెట్టుబడి కోణంలో చూస్తే, ఆర్థిక ఆస్తులు ఎక్కువ వృద్ధిని, సులభంగా నగదుగా మార్చుకునే సౌలభ్యాన్ని ఇస్తాయి. అయితే ఇల్లు అంటే కుటుంబ సౌకర్యం, మనశ్శాంతి. పెళ్లి తర్వాత అమ్మాయి ఇష్టాలకు అనుగుణంగా ఇద్దరం కలిసి ప్రాంతాన్ని, ఫ్లాట్‌ను ఎంచుకుని ఇల్లు కొనడానికి నేను సిద్ధంగా ఉన్నాను.',
